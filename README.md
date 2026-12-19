@@ -1,525 +1,210 @@
 # Changing Causal Structure of the Climate System in Southeastern Türkiye
 
-### A Transfer Entropy, Granger Causality and Climate Network Approach
+### Transfer Entropy, Granger Causality and Climate-Network Analysis (1990–2025)
 
 [![Data](https://img.shields.io/badge/Data-NASA%20POWER-blue)](https://power.larc.nasa.gov/)
-[![Period](https://img.shields.io/badge/Period-1981--2025-orange)](#data-and-study-period)
-[![Method](https://img.shields.io/badge/Method-Transfer%20Entropy-green)](#methodological-framework)
-[![Network](https://img.shields.io/badge/Approach-Causal%20Climate%20Network-purple)](#causal-climate-network)
+[![Period](https://img.shields.io/badge/Period-1990--2025-orange)](#data-and-study-area)
+[![Region](https://img.shields.io/badge/Region-9%20Provinces-green)](#data-and-study-area)
+[![Methods](https://img.shields.io/badge/Methods-Transfer%20Entropy%20%7C%20Granger-purple)](#methodological-framework)
 
 ---
 
-## Research Focus
+## Research overview
 
-Climate change is not expressed only through long-term changes in individual climate variables. It may also modify the **direction, strength and organization of interactions among climate variables**.
+Climate variability is commonly investigated through trends in individual variables. This project takes a complementary systems perspective: it examines whether the directional statistical dependencies and information-transfer relationships among climate variables differ across provinces and periods in Southeastern Türkiye.
 
-This project investigates whether the **causal structure of the climate system in Southeastern Türkiye changed during 1981–2025**.
+The workflow uses monthly NASA POWER-derived climate series for nine provinces and six variables: mean air temperature, total precipitation, relative humidity, wind speed, solar radiation and reference evapotranspiration (ET0).
 
-Rather than analysing temperature, precipitation, humidity, wind, solar radiation and evapotranspiration independently, the study conceptualizes the regional climate system as a **directed information-transfer network**.
+**Research question:** How do the estimated directional relationships among the principal climate variables vary across provinces and through time?
 
-### Main Research Question
+The analyses combine Granger-causality testing, a discrete Shannon Transfer Entropy (TE) estimator, surrogate-based significance testing, directed network construction and moving-window network metrics.
 
-> **Has the structure of information transfer among climate variables changed over time in Southeastern Türkiye?**
+> **Interpretation note:** Granger causality and Transfer Entropy identify directional temporal dependence under their modelling assumptions. They do not, by themselves, establish physical or experimental causation.
 
-The analytical framework combines:
+## Study area and data
 
-- Transfer Entropy
-- Granger Causality
-- Climate Network Analysis
-- Network Centrality
-- Temporal Network Analysis
-- Structural Shift Analysis
+- **Region:** Southeastern Türkiye (GAP region)
+- **Provinces:** Adıyaman, Batman, Diyarbakır, Gaziantep, Kilis, Mardin, Şanlıurfa, Siirt and Şırnak
+- **Period in the available scripts and data files:** January 1990–December 2025
+- **Temporal resolution:** Daily source data aggregated to monthly series
+- **Source:** NASA POWER, Agroclimatology community
+- **Variables:** T2M, PRECTOTCORR, RH2M, WS2M, ALLSKY_SFC_SW_DWN and EVPTRNS
+- **Software:** R
 
----
+The repository contains a standardized/stationary monthly dataset, rather than the original daily download and the complete raw monthly input file. The scripts describe the daily-to-monthly aggregation workflow.
 
-# Key Results
+## Main quantitative findings
 
-## Main Network Structure
+### Overall directed network
 
-The detected causal climate network contains:
+The repository's global-metrics table reports the following network summary:
 
-| Network characteristic | Result |
+| Metric | Reported value |
 |---|---:|
-| Climate variables | **6** |
-| Directed causal connections | **15** |
-| Network density | **0.50** |
-| Global efficiency | **9.8089** |
+| Climate variables (nodes) | **6** |
+| Directed connections (edges) | **15** |
+| Directed network density | **0.50** |
+| Global efficiency (as stored in the output table) | **9.8089** |
 
-The results indicate that the regional climate system is characterized by a relatively dense network of directional information-transfer pathways.
+The density value corresponds to 15 observed directed links among 30 possible non-self directed links. The global-efficiency value is reproduced from the supplied CSV; its definition and normalization should be documented before comparison with other studies.
 
-Most importantly, the network structure is **not temporally invariant**.
+### Historical–recent structural differences
 
----
+The structural-shift table compares the periods **1990–2000** and **2001–2025**. The largest reported changes are:
 
-# Principal Structural Changes
-
-| Causal pathway | Historical TE | Recent TE | Change | Interpretation |
-|---|---:|---:|---:|---|
-| Temperature → Wind | 0.0954 | 0.0000 | **−0.0954** | Vanishing |
-| Temperature → Precipitation | 0.1876 | 0.1292 | **−0.0584** | Weakened |
-| Precipitation → ET0 | 0.1436 | 0.2000 | **+0.0564** | Strengthened |
-| Humidity → Precipitation | 0.0666 | 0.0184 | **−0.0482** | Weakened |
-| Radiation → Temperature | 0.1214 | 0.1557 | **+0.0343** | Strengthened |
-| ET0 → Temperature | 0.0415 | 0.0137 | **−0.0278** | Weakened |
-| Humidity → ET0 | 0.0975 | 0.1167 | **+0.0191** | Strengthened |
-| ET0 → Radiation | 0.0052 | 0.0198 | **+0.0146** | Strengthened |
-| Wind → ET0 | 0.0463 | 0.0607 | **+0.0145** | Strengthened |
-| Radiation → Precipitation | 0.1315 | 0.1460 | **+0.0145** | Strengthened |
-
-### Most Important Findings
-
-**1. Temperature → Wind**
-
-The strongest structural decline occurs in the **Temperature → Wind** pathway.
-
-Transfer Entropy decreases from:
-
-**0.0954 → 0.0000**
-
-indicating that this pathway is no longer detected in the recent network configuration.
-
-**2. Precipitation → ET0**
-
-The strongest increase occurs in:
-
-**Precipitation → ET0**
-
-with Transfer Entropy increasing from:
-
-**0.1436 → 0.2000**
-
-This represents a substantial strengthening of the precipitation–evapotranspiration information pathway.
-
-**3. Radiation → Temperature**
-
-The pathway strengthens from:
-
-**0.1214 → 0.1557**
-
-indicating an increased role of radiation in the recent temperature-related causal structure.
-
-**4. Humidity → ET0**
-
-The pathway increases from:
-
-**0.0975 → 0.1167**
-
-suggesting a strengthening relationship between atmospheric moisture conditions and evaporative demand.
-
-**5. Wind → Temperature**
-
-A previously absent pathway emerges:
-
-**0.0000 → 0.0029**
-
-This represents an emerging directional relationship in the recent network.
-
----
-
-# Results at a Glance
-
-## Causal Information-Transfer Changes
-
-![Causal Structural Shift](15b702e6-c318-4d1e-a8a1-c7a00e5ded39.png)
-
----
-
-## Causal Climate Network
-
-![Causal Climate Network](22a8ba57-bf30-4dc5-88ca-715f08a107ad.png)
-
-The network represents directional information transfer among the six climate variables.
-
----
-
-## Network Structural Metrics
-
-![Network Structural Metrics](26b96403-990b-4498-aedc-0369cd2d9dd8.png)
-
-The network metrics provide a system-level representation of the changing organization of climate interactions.
-
----
-
-## Temporal Network Evolution
-
-![Temporal Network Evolution](4151f9ff-5b27-43d2-a254-50891e0baac7.png)
-
-The temporal analysis demonstrates that network structure can reorganize even when overall network density remains relatively stable.
-
----
-
-## Transfer Entropy Structure
-
-![Transfer Entropy Results](50500b72-ccb2-4313-b56c-5369435a514b.png)
-
-Transfer Entropy quantifies directional information transfer between climate variables.
-
----
-
-## Granger Causality Results
-
-![Granger Causality Results](60a424da-7090-4a27-899e-6bf76c4ce0bb.png)
-
-Granger causality provides a complementary statistical assessment of directional temporal dependence.
-
----
-
-## Additional Network Analysis
-
-![Network Analysis](b259d59f-ccef-431d-829b-06b331aed0e9.png)
-
----
-
-## Additional Structural Analysis
-
-![Structural Analysis](bda1e21c-5cf1-4873-9ede-94a5429f4e57.png)
-
----
-
-# Regional Climate Variability
-
-## Regional Temperature Variability
-
-![Regional Temperature Variability](Figure2_Regional_Temperature_Variability.png)
-
-The regional temperature series provides the climatic background for interpreting the evolution of the causal network.
-
----
-
-## Temperature Evolution Across Nine Provinces
-
-![Regional Temperature Evolution](Figure_Regional_9Provinces_Temperature.png)
-
-The nine-province comparison demonstrates spatial differences and common temporal behaviour across Southeastern Türkiye.
-
----
-
-# Province-Level Climate Variability
-
-The following figures present the temporal behaviour of the principal climate variables for all nine provinces included in the regional analysis.
-
----
-
-## Adıyaman
-
-![Climate Variability - Adıyaman](Figure_Climate_Variability_Adiyaman.png)
-
----
-
-## Batman
-
-![Climate Variability - Batman](Figure_Climate_Variability_Batman.png)
-
----
-
-## Diyarbakır
-
-![Climate Variability - Diyarbakır](Figure_Climate_Variability_Diyarbakir.png)
-
----
-
-## Gaziantep
-
-![Climate Variability - Gaziantep](Figure_Climate_Variability_Gaziantep.png)
-
----
-
-## Kilis
-
-![Climate Variability - Kilis](Figure_Climate_Variability_Kilis.png)
-
----
-
-## Mardin
-
-![Climate Variability - Mardin](Figure_Climate_Variability_Mardin.png)
-
----
-
-## Şanlıurfa
-
-![Climate Variability - Şanlıurfa](Figure_Climate_Variability_Sanliurfa.png)
-
----
-
-## Siirt
-
-![Climate Variability - Siirt](Figure_Climate_Variability_Siirt.png)
-
----
-
-## Şırnak
-
-![Climate Variability - Şırnak](Figure_Climate_Variability_Sirnak.png)
-
----
-
-# Causal Climate Network
-
-The central component of the study is a directed climate network representing information-transfer pathways among:
-
-- Temperature
-- Precipitation
-- Relative Humidity
-- Wind Speed
-- Solar Radiation
-- Reference Evapotranspiration
-
-The detected network contains:
-
-**6 nodes + 15 directed edges**
-
-with:
-
-**Network density = 0.50**
-
-This indicates that a substantial proportion of theoretically possible directional relationships are represented in the detected causal structure.
-
----
-
-# Temporal Network Evolution
-
-A moving-window approach was used to investigate whether the network remained structurally stable through time.
-
-| Temporal Window | Network Density | Dominant Structural Feature |
-|---|---:|---|
-| 1990–2004 | 0.50 | Radiation shows high outgoing connectivity |
-| 1995–2009 | 0.50 | Humidity and Wind gain importance |
-| 2000–2014 | 0.50 | Temperature and Wind become more prominent |
-| 2005–2019 | 0.50 | Humidity becomes highly central |
-| 2010–2024 | 0.50 | Radiation again shows strong outgoing connectivity |
-
-Although the global density remains **0.50**, the distribution of centrality and directional information flow changes across temporal windows.
-
-Therefore:
-
-> **A stable network density does not necessarily imply a stable climate-system structure.**
-
-The identity and importance of the central variables may change while the total number of connections remains similar.
-
----
-
-# Strengthened Information Pathways
-
-The following pathways become stronger in the recent period:
-
-- **Precipitation → ET0**
-- **Radiation → Temperature**
-- **Humidity → ET0**
-- **ET0 → Radiation**
-- **Wind → ET0**
-- **Radiation → Precipitation**
-- **Radiation → Humidity**
-
-The most pronounced strengthening occurs in:
-
-### Precipitation → ET0
-
-**Historical TE:** 0.1436  
-**Recent TE:** 0.2000
-
-This indicates a substantial increase in the directional information transfer from precipitation toward reference evapotranspiration.
-
----
-
-# Weakened Information Pathways
-
-Several historically detected pathways become weaker:
-
-- Temperature → Wind
-- Temperature → Precipitation
-- Humidity → Precipitation
-- ET0 → Temperature
-- Wind → Precipitation
-- Wind → Humidity
-- Radiation → Wind
-- Temperature → Humidity
-
-The strongest decline is observed in:
-
-### Temperature → Wind
-
-**Historical TE:** 0.0954  
-**Recent TE:** 0.0000
-
----
-
-# Emerging Information Pathway
-
-A new directional pathway is detected:
-
-### Wind → Temperature
-
-**Historical TE:** 0.0000  
-**Recent TE:** 0.0029
-
-Although the magnitude is relatively small, its appearance illustrates that the **directionality of interactions can change through time**.
-
----
-
-# Interpretation of the Causal Structure
-
-The results indicate that climate change may involve more than monotonic changes in individual variables.
-
-The regional climate system appears to undergo changes in:
-
-- information-transfer intensity,
-- causal direction,
-- network centrality,
-- interaction structure,
-- and temporal organization.
-
-Radiation remains an important source of outgoing connectivity, while precipitation and evapotranspiration become increasingly important in the recent configuration.
-
-The strengthening of:
-
-**Radiation → Temperature**
-
-**Precipitation → ET0**
-
-and
-
-**Humidity → ET0**
-
-suggests an increasing importance of energy availability, precipitation and atmospheric moisture conditions in the recent climate-system structure.
-
-At the same time, the weakening of:
-
-**Temperature → Precipitation**
-
-and
-
-**Humidity → Precipitation**
-
-shows that historically important relationships are not necessarily temporally stable.
-
----
-
-# Methodological Framework
-
-This study was conducted by **Ahmet Solmaz** using a quantitative climate-network framework.
-
-The analysis integrates:
-
-- **Transfer Entropy** – directional information transfer
-- **Granger Causality** – temporal causal dependence
-- **Climate Network Analysis** – structure of climate interactions
-- **Temporal Network Analysis** – changes in network structure over time
-
-The general workflow is:
-
-**NASA POWER Data → Preprocessing → Stationarity → Granger Causality → Transfer Entropy → Climate Network → Structural Change Analysis**
-
----
-
-# Main Results
-
-The analysis identified a climate network consisting of **6 variables and 15 directed connections**, with a network density of **0.50**.
-
-The most notable changes were:
-
-| Causal pathway | Historical | Recent | Change |
+| Directional pathway | 1990–2000 TE | 2001–2025 TE | Difference |
 |---|---:|---:|---:|
-| Temperature → Wind | 0.0954 | 0.0000 | −0.0954 |
-| Temperature → Precipitation | 0.1876 | 0.1292 | −0.0584 |
-| Precipitation → ET0 | 0.1436 | 0.2000 | +0.0564 |
-| Radiation → Temperature | 0.1214 | 0.1557 | +0.0343 |
-| Humidity → ET0 | 0.0975 | 0.1167 | +0.0191 |
+| Temperature → Wind | 0.0954 | 0.0000 | **−0.0954** |
+| Temperature → Precipitation | 0.1876 | 0.1292 | **−0.0584** |
+| Precipitation → ET0 | 0.1436 | 0.2000 | **+0.0564** |
+| Humidity → Precipitation | 0.0666 | 0.0184 | **−0.0482** |
+| Radiation → Temperature | 0.1214 | 0.1557 | **+0.0343** |
+| ET0 → Temperature | 0.0415 | 0.0137 | **−0.0278** |
 
-The strongest increase occurred in **Precipitation → ET0**, while **Temperature → Wind** showed the strongest decline.
+In this output, precipitation → ET0 shows the largest increase, while temperature → wind shows the largest decrease. A zero estimate means that the implemented estimator/network threshold did not retain a positive link; it should not be interpreted as proof that the physical interaction ceased to exist.
 
-These results indicate a measurable **reorganization of directional information transfer within the regional climate system**.
+Other reported increases include humidity → ET0 (0.0975 to 0.1167), ET0 → radiation (0.0052 to 0.0198), wind → ET0 (0.0463 to 0.0607), radiation → precipitation (0.1315 to 0.1460), and radiation → humidity (0.0959 to 0.1054). Wind → temperature is listed as an emerging link (0.0000 to 0.0029).
 
----
+### Province-level Transfer Entropy
 
-# Key Figures
+The province-level TE output contains **54 directional-pair estimates** (six selected variable pairs for each of nine provinces). Some recurring patterns in the supplied table are:
 
-### Causal Climate Network
+- Radiation → temperature is the dominant direction in the radiation–temperature pair in **all nine provinces**; reported net information flow ranges from **0.1039 to 0.1660**.
+- Precipitation → ET0 is the dominant direction in the precipitation–ET0 pair in **all nine provinces**; net flow ranges from **−0.1124 to −0.2121** when the pair is ordered as ET0 versus precipitation in the output table.
+- Temperature → relative humidity is the dominant direction in the temperature–humidity pair in all nine provinces; reported net flow ranges from **0.1062 to 0.1971**.
+- The wind–ET0 and humidity–precipitation relationships show more province-to-province variation.
 
-![Causal Climate Network](22a8ba57-bf30-4dc5-88ca-715f08a107ad.png)
+These are descriptive estimates from the implemented discretized estimator. They should not be treated as statistically established links unless supported by an appropriate inferential procedure.
 
-### Temporal Network Evolution
+### Surrogate significance test
 
-![Temporal Network Evolution](4151f9ff-5b27-43d2-a254-50891e0baac7.png)
+The surrogate output evaluates **temperature → ET0** separately for each province using 200 circular time-shift surrogates. **None of the nine province-level tests is significant at p < 0.05**; reported p-values range from **0.2090 to 0.4975**.
 
-### Transfer Entropy
+This is an important qualification: the province-level observed TE values for temperature → ET0 are positive, but the current surrogate test does not provide evidence that they exceed the selected time-shift null distribution. Therefore, observed TE magnitude alone must not be described as statistically significant.
 
-![Transfer Entropy Results](50500b72-ccb2-4313-b56c-5369435a514b.png)
+### Granger-causality results
 
-### Granger Causality
+The supplied Granger table contains **45 tests** (five preselected directional pairs × nine provinces). At the reported 5% threshold, **44 of 45** entries are marked significant. The only non-significant result is wind → ET0 in Batman (**F = 1.742, p = 0.0562**).
 
-![Granger Causality Results](60a424da-7090-4a27-899e-6bf76c4ce0bb.png)
+The largest F-statistics in the table occur for Diyarbakır and Mardin, particularly for temperature → ET0 (Diyarbakır **F = 33.546**; Mardin **F = 31.668**). The table reports p-values rounded to zero in several rows; these should be written as **p < 0.001**, not p = 0.
 
-### Network Structural Analysis
+The Granger tests are restricted to five preselected pairs and should not be interpreted as a complete six-variable causal system.
 
-![Network Structural Analysis](26b96403-990b-4498-aedc-0369cd2d9dd8.png)
+## Temporal network analysis
 
-### Structural Shift
+The temporal network metrics table reports five 15-year windows, advanced in five-year steps:
 
-![Structural Shift](15b702e6-c318-4d1e-a8a1-c7a00e5ded39.png)
+| Window | Network density | Notable reported structure |
+|---|---:|---|
+| 1990–2004 | 0.50 | Radiation out-degree = 4; ET0 betweenness = 0.50 |
+| 1995–2009 | 0.50 | Radiation out-degree = 4; ET0 and wind betweenness = 0.50 |
+| 2000–2014 | 0.50 | Radiation out-degree = 4; ET0 betweenness = 0.50 |
+| 2005–2019 | 0.50 | Humidity betweenness = 0.55 |
+| 2010–2024 | 0.50 | Radiation out-degree = 4; ET0 betweenness = 0.50 |
 
----
+The reported density is constant across these windows, while node-level centrality values vary. This illustrates why density alone is insufficient to describe network reorganization. The moving-window output should nevertheless be treated as exploratory until the pooling and time-series continuity issues described below are resolved.
 
-# Regional Climate Variability
+## Methodological framework
 
-![Regional Temperature Variability](Figure2_Regional_Temperature_Variability.png)
+| Component | Implementation in the repository | Purpose |
+|---|---|---|
+| NASA POWER acquisition | Daily data for nine coordinate locations | Build the climate dataset |
+| Temporal aggregation | Daily values converted to monthly means/totals | Establish a common monthly time step |
+| Anomaly analysis | Monthly climatology, anomalies and standardized anomalies | Describe temporal variability |
+| Preprocessing | Deseasonalization, linear detrending and z-score scaling | Prepare series for dependence analysis |
+| Stationarity diagnostics | ADF and KPSS results are supplied in a CSV | Document post-processing diagnostics |
+| Granger causality | VAR lag selection (AIC) and pairwise Granger tests | Test predictive temporal dependence |
+| Shannon Transfer Entropy | Five-bin quantile discretization, one-step history | Estimate directional information transfer |
+| Surrogate inference | 200 circular time shifts for temperature → ET0 | Compare observed TE with a surrogate null |
+| Directed network analysis | Net TE flow and directed graph metrics | Summarize system structure |
+| Temporal network analysis | 15-year windows with five-year steps | Explore changing network organization |
+| Epoch comparison | 1990–2000 versus 2001–2025 | Compare historical and recent estimates |
 
-![Regional Temperature Evolution](Figure_Regional_9Provinces_Temperature.png)
+## Figures
 
----
+### Causal information transfer and network structure
 
-# Province-Level Climate Variability
+![Causal structural shift](15b702e6-c318-4d1e-a8a1-c7a00e5ded39.png)
 
-![Adıyaman](Figure_Climate_Variability_Adiyaman.png)
+![Causal climate network](22a8ba57-bf30-4dc5-88ca-715f08a107ad.png)
 
-![Batman](Figure_Climate_Variability_Batman.png)
+![Network structural metrics](26b96403-990b-4498-aedc-0369cd2d9dd8.png)
 
-![Diyarbakır](Figure_Climate_Variability_Diyarbakir.png)
+![Temporal network evolution](4151f9ff-5b27-43d2-a254-50891e0baac7.png)
 
-![Gaziantep](Figure_Climate_Variability_Gaziantep.png)
+![Transfer Entropy results](50500b72-ccb2-4313-b56c-5369435a514b.png)
 
-![Kilis](Figure_Climate_Variability_Kilis.png)
+![Granger causality results](60a424da-7090-4a27-899e-6bf76c4ce0bb.png)
 
-![Mardin](Figure_Climate_Variability_Mardin.png)
+![Additional network analysis](b259d59f-ccef-431d-829b-06b331aed0e9.png)
 
-![Şanlıurfa](Figure_Climate_Variability_Sanliurfa.png)
+![Additional structural analysis](bda1e21c-5cf1-4873-9ede-94a5429f4e57.png)
 
-![Siirt](Figure_Climate_Variability_Siirt.png)
+### Regional and province-level climate variability
 
-![Şırnak](Figure_Climate_Variability_Sirnak.png)
+![Regional temperature variability](Figure2_Regional_Temperature_Variability.png)
 
----
+![Temperature evolution across nine provinces](Figure_Regional_9Provinces_Temperature.png)
 
-# Scientific Conclusion
+![Adıyaman climate variability](Figure_Climate_Variability_Adiyaman.png)
 
-This study, conducted by **Ahmet Solmaz**, demonstrates that the climate system of Southeastern Türkiye is characterized by a dynamic network of directional relationships.
+![Batman climate variability](Figure_Climate_Variability_Batman.png)
 
-The results show that climate change may involve not only changes in individual climate variables, but also changes in the **strength, direction and organization of their interactions**.
+![Diyarbakır climate variability](Figure_Climate_Variability_Diyarbakir.png)
 
-The observed structural changes highlight the value of **Transfer Entropy and climate-network analysis** for investigating regional climate dynamics beyond conventional trend-based approaches.
+![Gaziantep climate variability](Figure_Climate_Variability_Gaziantep.png)
 
-> **The central finding is that the causal-information structure of the climate system has undergone measurable temporal reorganization during the study period.**
+![Kilis climate variability](Figure_Climate_Variability_Kilis.png)
 
----
+![Mardin climate variability](Figure_Climate_Variability_Mardin.png)
 
-# Data
+![Şanlıurfa climate variability](Figure_Climate_Variability_Sanliurfa.png)
 
-**Source:** NASA POWER  
-**Period:** 1981–2025  
-**Resolution:** Monthly  
-**Region:** Southeastern Türkiye  
-**Software:** R
+![Siirt climate variability](Figure_Climate_Variability_Siirt.png)
 
-### Climate Variables
+![Şırnak climate variability](Figure_Climate_Variability_Sirnak.png)
 
-Temperature · Precipitation · Relative Humidity · Wind Speed · Solar Radiation · Reference Evapotranspiration
+## Reproducibility and files
 
----
+The repository includes numbered R scripts (**1.R–14.R**), the standardized monthly dataset and exported CSV result tables:
 
-# Author
+- `GAP_Stationary_Climate_Series_1990_2025.csv`
+- `Table_Granger_Physical_9Provinces.csv`
+- `Table_Transfer_Entropy_9Provinces_EN.csv`
+- `Table_Transfer_Entropy_Surrogate_Significance_9Provinces.csv`
+- `Table_Causal_Network_Global_Metrics_EN.csv`
+- `Table_Causal_Network_Node_Metrics_EN.csv`
+- `Table_Causal_Network_Structural_Shift.csv`
+- `Table_Temporal_Network_Metrics_Evolution.csv`
+- `Table_Post_Stationarity_Check.csv`
+
+The first script downloads daily NASA POWER data and creates monthly data files. Those raw daily/monthly inputs are not currently committed, so the full workflow is not yet reproducible from the repository alone. The CSV tables allow readers to inspect the reported outputs.
+
+## Important methodological limitations and next steps
+
+The project is a promising exploratory framework, but several issues must be resolved before its results can support strong causal or publication-level conclusions:
+
+1. **Period consistency:** The current scripts and committed dataset cover 1990–2025. The earlier 1981–2025 label has therefore been removed.
+2. **Province pooling:** Several network scripts apply TE calculations to columns after combining rows from all provinces. This concatenates separate provincial time series and can create artificial transitions at province boundaries. A defensible regional network should first construct a synchronized regional series (with a documented aggregation rule), or estimate province-specific networks and then compare them.
+3. **Surrogate inference scope:** The committed surrogate test covers only temperature → ET0, not every edge in the network. The nine tests are all non-significant at the 5% level. Surrogate testing should be extended to all candidate links with multiple-testing control.
+4. **Transfer Entropy estimator:** Quantile binning, bin number, lag choice, sample-size bias and sensitivity to ties can materially affect discrete TE estimates. Robustness should be assessed across binning schemes, lags and surrogate designs.
+5. **Stationarity evidence:** The supplied post-stationarity CSV repeats the same ADF/KPSS values for all province-variable combinations. The actual test outputs should be regenerated from each series and exported with test statistics and p-values.
+6. **Granger specification:** The current workflow uses pairwise tests on a selected set of five pairs. A multivariate VAR/VECM strategy, residual diagnostics, lag sensitivity and multiple-testing adjustment would provide a stronger basis for inference.
+7. **ET0 variable definition:** The acquisition script selects NASA POWER `EVPTRNS` and labels its monthly sum as ET0. Its product definition, units and suitability as FAO-56 reference evapotranspiration should be verified; the script's comment about calculating Penman–Monteith ET0 does not implement that calculation.
+8. **Network metrics:** The global-efficiency value and graph-construction thresholds require explicit definitions. Network metrics should be recomputed from a single documented adjacency matrix and accompanied by sensitivity analysis.
+
+Accordingly, the numerical results above are reported as **repository outputs**, not as independently validated causal effects. The strongest current contribution is the integration of information-theoretic measures and network concepts into a regional climatological research workflow.
+
+## Conclusion
+
+The supplied outputs suggest that the estimated directional information-transfer structure is not identical across all periods and variable pairs. The historical–recent comparison highlights a stronger estimated precipitation → ET0 pathway and a weaker temperature → wind pathway. Province-level TE estimates also show recurring directional patterns, while the available surrogate analysis cautions against treating every observed TE value as statistically significant.
+
+A key next stage is to correct the regional pooling strategy, regenerate series-specific diagnostics and extend surrogate inference across the full network. These steps are essential for distinguishing robust climate-system signals from estimator and preprocessing artefacts.
+
+## Author
 
 **Ahmet Solmaz**
 
-Geography | Climate Change | Climate Networks | Quantitative Geography
+Geography | Climatology | Climate Variability and Change | Quantitative Climate Research
 
-This research project was designed, processed and analysed by **Ahmet Solmaz**.
+This research project was designed and developed by **Ahmet Solmaz** using R and NASA POWER data.
